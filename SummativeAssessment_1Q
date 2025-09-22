@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SummativeAssessment_Balingkilat_Mamuad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body{
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvQb-1ZvJHHVrbRELjTXX5jnPlQfeVn7GCaQ&s);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .main-container {
+            background-color: #86b17e;
+            max-width: 1024px;
+            width: 100%;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+        }
+        .section-header {
+            background-color: #000000;
+            border-radius: 1rem;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            color: #334e52;
+            font-weight: 600;
+        }
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            margin-bottom: -40px;
+        }
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .content-section {
+            display: none;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        #home-content {
+            display: block;
+        }
+        .nav-button.active {
+            background-color: #79a67c;
+            color: white;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+        .modal-content {
+            background-color: #c9e0e3;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #334e52;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        #vinyl-gallery * {
+    all: unset;
+  }
+ 
+  #vinyl-gallery {
+    all: initial!important;
+    width: 100%!important;
+    height: 230px!important;
+    margin: 30px 0!important;
+    display: flex!important;
+    flex-direction: row!important;
+    position: relative!important;
+    margin-left: -6px!important;
+  }
+ 
+  #vinyl-gallery .vinyl {
+      all:unset!important;
+    perspective: 500px !important;
+    width: 18px!important;
+    transition: width 0.5s!important;
+  }
+ 
+  #vinyl-gallery .vinyl:hover {
+    width: 148px!important;
+  }
+ 
+  #vinyl-gallery img {
+      all:unset!important;
+    transition: transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s!important;
+    width: 180px!important;
+    height: 180px!important;
+    transform: rotateX(0deg) rotateY(25deg)!important;
+    transform-style: preserve-3d!important;
+    border-radius: 4px!important;
+    border: 2px solid rgba(0, 0, 0, 0.1)!important;
+object-fit: cover!important;
+  }
+ 
+  #vinyl-gallery .vinyl:hover img {
+    transform: rotateX(0deg) rotateY(10deg)!important;
+    width: 188px!important;
+    height: 188px!important;
+    margin-top: -2px!important;
+  }
+ 
+  #vinyl-gallery .title {
+    color: #000000;
+    display: block;
+    visibility: hidden;
+    position: absolute;
+    bottom: 0px;
+    text-align: center;
+    width: 100%;
+    padding-left: 6px;
+  }
+ 
+  #vinyl-gallery .vinyl:nth-child(n):hover + .title {
+    visibility: visible;
+  }
+
+        .snowflake {
+  color: white;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+  text-shadow: 0 0 5px black;
+}
+@keyframes snowflakes-fall{0%{top:-10%}100%{top:100%}}@keyframes snowflakes-shake{0%,100%{transform:translateX(0)}50%{transform:translateX(80px)}}.snowflake{position:fixed;top:-10%;z-index:9999;user-select:none;cursor:default;animation-name:snowflakes-fall,snowflakes-shake;animation-duration:10s,3s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-play-state:running,running}.snowflake:nth-of-type(0){left:1%;animation-delay:0s,0s}.snowflake:nth-of-type(1){left:10%;animation-delay:1s,1s}.snowflake:nth-of-type(2){left:20%;animation-delay:6s,.5s}.snowflake:nth-of-type(3){left:30%;animation-delay:4s,2s}.snowflake:nth-of-type(4){left:40%;animation-delay:2s,2s}.snowflake:nth-of-type(5){left:50%;animation-delay:8s,3s}.snowflake:nth-of-type(6){left:60%;animation-delay:6s,2s}.snowflake:nth-of-type(7){left:70%;animation-delay:2.5s,1s}.snowflake:nth-of-type(8){left:80%;animation-delay:1s,0s}.snowflake:nth-of-type(9){left:90%;animation-delay:3s,1.5s}.snowflake:nth-of-type(10){left:25%;animation-delay:2s,0s}.snowflake:nth-of-type(11){left:65%;animation-delay:4s,2.5s}
+</style>
+</head>
+<body>
+<div class="snowflakes"><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake"></div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div><div class="snowflake">꩜</div></div>
+<div class="main-container">
+
+    <div class="image-container">
+        <img src="https://images.steamusercontent.com/ugc/987884473933389927/E834C38A80B73DF9BB19A566B35BA1D1E7881054/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false" alt="Reigen gif">
+    </div>
+    <BR CLEAR=RIGHT|LEFT />
+    <BR CLEAR=RIGHT|LEFT />
+    <div class="flex justify-around mt-4 mb-6">
+        <button id="home-btn" class="nav-button active bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-full shadow-sm" onclick="showPage('home')">HOME</button>
+        <button id="about-btn" class="nav-button bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-full shadow-sm" onclick="showPage('about')">ABOUT ME</button>
+        <button id="interests-btn" class="nav-button bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-full shadow-sm" onclick="showPage('interests')">SHOWS</button>
+        <button id="illustration&music-btn" class="nav-button bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-full shadow-sm" onclick="showPage('illustration&music')">ILLUSTRATIONS & MUSIC</button>
+        <button id="foodanddrinks-btn" class="nav-button bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-full shadow-sm" onclick="showPage('foodanddrinks')">FOOD & DRINKS</button>
+        <button id="games&hobbies-btn" class="nav-button bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-full shadow-sm" onclick="showPage('games&hobbies')">GAMES & HOBBIES</button>
+    </div>
+
+    <div id="home-content" class="content-section">
+        <div class="flex items-start bg-white rounded-3xl p-12 max-w-full">
+            <div class="flex-shrink-0 mr-12">
+                <img src="https://64.media.tumblr.com/9e4f5fe83f4868a907573bbac17a7940/0a38f663aa98200f-61/s540x810/d691e931168af8dfaa1ba7544ab599b1c214a565.gif" class="max-w-full h-auto rounded-lg w-[300px]" alt="Snoopy">
+            </div>
+            <div class="flex-grow">
+                <p class="mt-4 text-gray-600 leading-relaxed text-lg">Welcome to my very own website! Unfortunately I'm not a master at coding. And if you were to ask me; Yes, I would still improve and customize my website if I knew more about html. Grab a snack and scroll through the pages as I geek out! This website will include my favorite shows, illustrations, food, music, places, games, and hobbies! 𐔌՞. .՞𐦯</p>
+            </div>
+        </div>
+    </div>
+     <div id="about-content" class="content-section p-4">
+        <div class="flex flex-col md:flex-row items-start bg-white rounded-3xl p-6 md:p-12 mb-8">
+            <div class="flex-shrink-0 mr-0 md:mr-12 mb-6 md:mb-0">
+                <img src="https://i.pinimg.com/originals/d8/6a/69/d86a69f18bcb6c69aba18c27e6cf58fb.gif" class="max-w-full h-auto rounded-lg w-full md:w-[300px]" alt="nana">
+            </div>
+            <div class="flex-grow text-gray-600">
+                <p class="mt-4 text-gray-600 leading-relaxed text-lg">My name is Dani! I was born on September 9 and I'm a scholar at PSHS-CLC. I pretty much like everything, from true crime stories to painting. I like to listen to mostly rock and indie music whenever I study, play volleyball, or whenever I just want to. I couldn't really fit all of my interests here in my website lol.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="interests-content" class="content-section p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BN2EzYTYyNGUtOTE2ZS00ZTljLWE5M2EtZDViYjhmYzgwNThhXkEyXkFqcGc@._V1_.jpg" alt="AOT" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BYzU3NDM4ZjgtY2UyMi00YTczLTgyNDEtMjBiMDJlOGUxNjcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="MP100" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzIyNzY4NTMtNmVhYS00OWFhLTkwMWMtOGFkNTdmNWU2ZDdiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="JJBA" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgazNSTN4y_csRkNSJtDQWCyHrABlqxRQ1vPoC1mwwZNwgrNsO216PdAA12zV5IUK_IN4&usqp=CAU" alt="NANA" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://upload.wikimedia.org/wikipedia/en/9/9e/Haikyu_season_1_DVD_cover.jpg" alt="HAIKYUU" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BNjAxMmFjZjgtYjM1ZS00NzdmLTliZDktZmIyMzU5YTBlNDBmXkEyXkFqcGc@._V1_.jpg" alt="APOTHECARY DIARIES" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/ac/The_First_Slam_Dunk_Poster.jpg" alt="THE FIRST SLAM DUNK" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://static.wikia.nocookie.net/deathnote/images/7/76/DEATH_NOTE_anime.jpg/revision/latest?cb=20170720215429" alt="DEATH NOTE" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://i.pinimg.com/474x/b5/09/19/b50919dedcfa01c0eb9efe1e4740ea84.jpg" alt="FREE" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzJhYWEyMWUtZDYwNS00NTU4LTgwODItYjBlNzEwMTc5MTc2XkEyXkFqcGc@._V1_.jpg" alt="SAIKIK" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://mlpnk72yciwc.i.optimole.com/cqhiHLc.IIZS~2ef73/w:600/h:891/q:75/https://bleedingcool.com/wp-content/uploads/2021/11/ArcanePoster.jpg" alt="ARCANE" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/I/71ZxVE+dYXL._UF894,1000_QL80_.jpg" alt="ATLA" class="w-full h-64 object-cover">
+            </div>
+                        <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://static.wikia.nocookie.net/brooklynnine-nine/images/d/d4/Season4.jpg/revision/latest?cb=20160815182818" alt="B99" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://i1.sndcdn.com/artworks-Nqt8ZVQxtXIT2zaL-SDq8wQ-t1080x1080.jpg" alt="TOKYO DRIFT" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BNTA5ZWMwNmYtNWI1ZS00NDRlLTkxNzktMzdhZDU2ZDhjNDJmXkEyXkFqcGc@._V1_.jpg]" alt="SCOTTPILGRIMVS.THEWORLD" class="w-full h-64 object-cover">
+            </div>
+        </div>
+    </div>
+    
+    <div id="illustration&music-content" class="content-section p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://dwgkfo5b3odmw.cloudfront.net/manga/thumbs/thumb-156396-ItoVerse2023Sampler_C1_Web-3-p8f4u787qxaaJf7xmsYLRg.jpg" alt="JUNJI ITO" class="w-full h-64 object-cover">
+            </div>
+
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1638830964i/59766032.jpg" alt="RANFREN" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://staticg.sportskeeda.com/editor/2023/09/85c9c-16960760040649-1920.jpg?w=640" alt="VEIL" class="w-full h-64 object-cover">
+            </div>
+        </div>
+         <div id="vinyl-gallery">
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b2734a31b146c7cf07705d912efe"/>
+  </div>
+  <div class="title">LIMP BIZKIT - CHOCOLATE STARFISH AND THE HOT DOG FLAVORED WATER</div>
+
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b27319d85a472f328a6ed9b704cf"/>
+  </div>
+  <div class="title">GORILLAZ - DEMON DAYS</div>
+
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b273f65d720a5d70dbb93e96d528"/>
+  </div>
+  <div class="title">ARCTIC MONKEYS - HUMBUG</div>
+
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b2736b3fa88bdd4af566fbbf2bbf"/>
+  </div>
+  <div class="title">ARCTIC MONKEYS - WHATEVER PEOPLE SAY I AM, THAT'S WHAT I'M NOT</div>
+
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b273c4f52ef8782f0e8ede4c1aaf"/>
+  </div>
+  <div class="title">NIRVANA - IN UTERO</div>
+
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b273fdf71af87c2a4f3cbed53d65"/>
+  </div>
+  <div class="title">NIRVANA - NEVERMIND</div>
+
+  <div class="vinyl">
+    <img src="https://i.ebayimg.com/images/g/naYAAeSwZiln2E-3/s-l1200.jpg"/>
+  </div>
+  <div class="title">TRAPNEST - TRIGGER</div>
+
+  <div class="vinyl">
+    <img src="https://i.scdn.co/image/ab67616d0000b273c8b444df094279e70d0ed856"/>
+  </div>
+  <div class="title">RADIOHEAD - OK COMPUTER</div>
+    </div>
+    </div>
+
+   <div id="foodanddrinks-content" class="content-section p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJVKIzc-1893sOZ7pp9ANgx_LOKczKnAnOzQ&s" alt="SASHIMI" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpZc_5akz38TdUNmI6Pvpq-vqr3fKpt4p1-w&s" alt="PESTO PASTA" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVsH5su84FF74WaKMyImaCtzLLlIdqgvTkJA&s" alt="MATCHA" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOT-S3MaftpM-Wot4H6X5jO_okXc8_wGwncA&s" alt="CHEESECAKE" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-pHplhFOuPND1fYM-MPag6PI1vZZd6DiyJQ&s" alt="CINNAMON ROLLS" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://cookingwithcocktailrings.com/wp-content/uploads/2021/02/SalmonandAhiPokeReels-5.webp" alt="CREAMY SALMON" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://www.rappler.com/tachyon/2019/09/Screen-Shot-2022-05-17-at-4.42.48-PM.png" alt="TEA" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://www.kawalingpinoy.com/wp-content/uploads/2013/06/inihaw-na-pusit-8.jpg" alt="GRILLED SQUID" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://www.seriouseats.com/thmb/ps9BzTDAJ6tXywJw_eSZxvV_xhE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/20250430-SEA-UltimateSmokedNachos-LorenaMasso-Beauty1-35-a0d81f942b394edf9137f9b2f09269a4.jpg" alt="NACHOS" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/I/71N1lyW-7lL._SL1500_.jpg" alt="BULDAK CARBONARA" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://gracemarketks.com/cdn/shop/files/image_034a59dc-a0db-46d3-bcd6-107d4bb98511.jpg?v=1687451478" alt="MILKIS" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9T9t5uKiMsJ4ma2RBPaZcCgBH5UxyXKTF4w&s" alt="BUTTERED SHRIMP" class="w-full h-64 object-cover">
+            </div>
+        </div>
+    </div>
+
+     <div id="games&hobbies-content" class="content-section p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://upload.wikimedia.org/wikipedia/en/4/4f/TLOU_P2_Box_Art_2.png" alt="TLOU" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://upload.wikimedia.org/wikipedia/en/f/fd/Logo_of_Stardew_Valley.png" alt="STARDEW VALLEY" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BMTMwMmRmMTAtYTJhZC00OTIxLTg4NDItMzRkZGM1ODNmZjhkXkEyXkFqcGc@._V1_.jpg" alt="CRY OF FEAR" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BMjU4ODMwYjQtYjQxOC00M2Y3LWE5NDUtMWMwMjgyNjIzMDVlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="DETROIT" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://m.media-amazon.com/images/M/MV5BNTFmN2M0MGMtMTI5Ny00NzRlLWFlZGYtZDM0N2VmOTUwYTdmXkEyXkFqcGc@._V1_.jpg" alt="UNCHARTED" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3biin78mh7YKfH3txYpE6m_QEpod9m1KSFg&s" alt="SIMS 4" class="w-full h-64 object-cover">
+            </div>
+                <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://worldofvolley.com/wp-content/uploads/2021/05/unnamed-file-16510.jpg" alt="VOLLEYBALL" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://cdn.mos.cms.futurecdn.net/wDNimS42knbB7q62hLwPCd.jpg" alt="PLAYING GUITAR" class="w-full h-64 object-cover">
+            </div>
+            
+            <div class="relative rounded-lg overflow-hidden shadow-lg">
+                <img src="https://static.nike.com/a/images/f_auto,cs_srgb/w_1536,c_limit/c90c775c-e3f1-4657-922e-098ac3f07f4e/5-health-benefits-of-rollerblading-according-to-experts.jpg" alt="ROLLERBLADING" class="w-full h-64 object-cover">
+            </div>
+        </div>
+    </div>
+
+
+
+
+        
+
+<div style="float: max-height: 300px; position: fixed; right: 1px; bottom: 4px; z-index: 400;">
+<img src="https://ranfren.neocities.org/profile/luther/lutherpivoter.gif"/></div>
+<div style="float: max-height: 300px; position: fixed; left: 1px; bottom: 4px; z-index: 400;">
+<img src="https://i.gifer.com/origin/b9/b97f1334f78a54505f793c4da9ddff34_w200.gif"/></div>
+<div style="float: max-width: 200px; height: auto; position: fixed; left: 37px; top: 9px; z-index: 200;"><a href="https://alturl.com/p749b"><img src="https://autism.crd.co/assets/images/gallery03/45050ba7_original.gif?v=69d6a439" alt="cat kittycat"/></a></div>
+<div style="float: max-width: 200px; height: auto; position: fixed; right: 37px; top: 9px; z-index: 200;"><img src="https://ranfren.neocities.org/profile/randal/artdomain/wnd.gif" alt="randal"/></a></div>
+
+<script>
+    function showPage(pageId) {
+        const contentSections = document.querySelectorAll('.content-section');
+        const navButtons = document.querySelectorAll('.nav-button');
+        contentSections.forEach(section => {
+            section.style.display = 'none';
+        });
+        navButtons.forEach(button => {
+            button.classList.remove('active');
+        });
+        const selectedContent = document.getElementById(pageId + '-content');
+        const selectedButton = document.getElementById(pageId + '-btn');
+        if (selectedContent) {
+            selectedContent.style.display = 'block';
+        }
+        if (selectedButton) {
+            selectedButton.classList.add('active');
+        }
+    }
+    
+    function showModal() {
+        const modal = document.getElementById('like-modal');
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('like-modal');
+        modal.style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
